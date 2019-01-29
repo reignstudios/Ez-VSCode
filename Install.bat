@@ -3,6 +3,7 @@ set localPath=%~dp0
 echo Running from path: %localPath%
 
 rem Compile extension
+call npm install
 call npm run compile
 
 rem Get vscode extension path

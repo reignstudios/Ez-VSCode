@@ -14,3 +14,8 @@
 
 ## NodeJS notes
 * To update: 'npm install -g npm'
+
+## VSCode notes
+* To create theme for sharing:
+    * Press Ctrl+Shift+P
+    * Run: 'Generate Color Theme From Current Settings'
