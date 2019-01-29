@@ -6,15 +6,15 @@ rem Compile extension
 call npm run compile
 
 rem Get vscode extension path
-set extPath=%USERPROFILE%\.vscode\extensions
+set extPath=%USERPROFILE%\.vscode\extensions\rs.vscode.ez-0.0.1
 echo Installing extension to path: '%extPath%'
 
 rem Copy extension resources
-xcopy /y/e/i "%localPath%out" "%extPath%\Ez-VSCode\out"
-xcopy /y/e/i "%localPath%images" "%extPath%\Ez-VSCode\images"
-xcopy /y/e/i "%localPath%syntaxes" "%extPath%\Ez-VSCode\syntaxes"
-copy /y "%localPath%package.json" "%extPath%\Ez-VSCode\package.json"
-copy /y "%localPath%package-lock.json" "%extPath%\Ez-VSCode\package-lock.json"
-copy /y "%localPath%tsconfig.json" "%extPath%\Ez-VSCode\tsconfig.json"
-copy /y "%localPath%ezcfg.json" "%extPath%\Ez-VSCode\ezcfg.json"
-copy /y "%localPath%LICENSE" "%extPath%\Ez-VSCode\LICENSE"
+xcopy /y/e/i "%localPath%out" "%extPath%\out"
+xcopy /y/e/i "%localPath%images" "%extPath%\images"
+xcopy /y/e/i "%localPath%syntaxes" "%extPath%\syntaxes"
+copy /y "%localPath%package.json" "%extPath%\package.json"
+copy /y "%localPath%package-lock.json" "%extPath%\package-lock.json"
+copy /y "%localPath%tsconfig.json" "%extPath%\tsconfig.json"
+copy /y "%localPath%ezcfg.json" "%extPath%\ezcfg.json"
+copy /y "%localPath%LICENSE" "%extPath%\LICENSE"
