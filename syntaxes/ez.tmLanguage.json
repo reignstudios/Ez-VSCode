@@ -1,0 +1,240 @@
+{
+  "name": "ez",
+	"scopeName": "source.ez",
+	"fileTypes": [
+    "ez"
+  ],
+  "patterns": [
+		{
+      "comment": "Types Definitions.",
+      "patterns": [
+        {
+          "begin": "^\\s*(enum|trait|type)\\s+([A-Z]\\w*)\\b",
+					"end": "\\b",
+          "captures": {
+            "1": {
+              "name": "storage.type.ez"
+            },
+						"2": {
+							"name": "support.type.ez"
+						}
+          }
+        }
+      ]
+    },
+		{
+      "comment": "Function Definitions.",
+      "patterns": [
+        {
+          "begin": "^\\s*(fini|func|init|meta)\\b((?:\\s+[a-z]\\w*\\b)|(?:\\s*[-+*/]))\\s*(\\()(.*?)(\\))",
+					"end": "\\b",
+          "captures": {
+            "1": { "name": "storage.type.function.ez" },
+						"2": { "name": "support.function.ez" },
+						"3": { "name": "keyword.operator.ez" },
+						"4": {
+							"patterns": [
+								{
+									"match": "\\b(copy|take|var)\\b",
+									"name": "storage.type.ez"
+								},
+								{
+									"comment": "Constant Literals.",
+									"match": "\\b(false|nil|true)\\b",
+									"name": "constant.language.ez"
+								},
+								{
+									"match": "\\.[a-z]\\w*\\b",
+									"name": "variable.language.ez"
+								},
+								{
+									"match": "\\b[a-z]\\w*\\b",
+									"name": "variable.parameter.ez"
+								},
+								{
+									"match": "\\b[A-Z]\\w*\\b",
+									"name": "entity.name.type.ez"
+								},
+								{
+									"comment": "Number Literals.",
+									"match": "\\b[0-9][_0-9]*(\\.[0-9][_0-9]*)?\\b",
+									"name": "constant.numeric.ez"
+								},
+								{
+									"comment": "Text Literals.",
+									"patterns": [
+										{
+											"begin": "\"",
+											"end": "\"",
+											"name": "string.quoted.double.ez",
+											"patterns": [
+												{
+													"begin": "`",
+													"end": "`",
+													"name": "string.interpolated.ez"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						"5": { "name": "keyword.operator.ez" }
+          }
+        }
+      ]
+    },
+		{
+      "comment": "Variable Definitions.",
+      "patterns": [
+        {
+          "match": "^\\s*(def|val|var)\\s+(.*?)(?=[A-Z])",
+          "captures": {
+            "1": { "name": "storage.type.ez" },
+						"2": {
+							"name": "support.function.ez",
+							"patterns": [
+								{
+									"match": "\\b(ext|obj|ptr|ref)\\b\\s*",
+									"name": "entity.name.type.attribute.ez"
+								},
+								{
+									"match": "(\\b[a-z]\\w*\\b)\\s*(,\\s*[a-z]\\w*\\b\\s*)*",
+									"name": "support.variable.ez",
+									"captures": {
+										"1": {
+											"name": "support.variable.ez"
+										},
+										"2": {
+											"name": "support.variable.ez",
+											"patterns": [
+												{
+													"match": ",",
+													"name": "keyword.operator.ez"
+												}
+											]
+										}
+									}
+								},
+								{
+									"match": "[!?]*",
+									"name": "storage.modifier.ez"
+								}
+							]
+						},
+						"3": {
+							"patterns": [
+								{
+									"match": "\\b[A-Z]\\w*\\b",
+									"name": "entity.name.type.ez"
+								},
+								{
+									"match": "=",
+									"name": "keyword.operator.ez"
+								}
+							]
+						}
+					}
+        }
+      ]
+    },
+		{
+      "comment": "Attributes.",
+      "match": "\\b(const|global|inline|object|private|pri|public|pub)\\b",
+      "name": "storage.modifier.ez"
+    },
+    {
+      "comment": "Control Keywords.",
+      "match": "\\b(and|as|block|break|case|continue|elif|else|for|if|in|is|not|or|return|when|while|yield)\\b|!!|\\?\\?",
+      "name": "keyword.control.ez"
+    },
+		{
+      "comment": "Other Keywords.",
+      "match": "\\b(copy|def|enum|fini|func|impl|init|meta|out|swap|take|trait|type|val|var|use)\\b",
+      "name": "keyword.other.ez"
+    },
+		{
+      "comment": "Type Attributes.",
+      "match": "\\b(ext|obj|ptr|ref)\\b",
+      "name": "entity.name.type.attribute.ez"
+    },
+		{
+      "comment": "Special Words.",
+      "match": "\\b(self)\\b",
+      "name": "variable.language.ez"
+    },
+		{
+      "comment": "Constant Literals.",
+      "match": "\\b(false|nil|true)\\b",
+      "name": "constant.language.ez"
+    },
+		{
+      "comment": "Generic operators for expressions.",
+      "match": "(=|\\+|-|\\*|/|<|>|~|&|%|!|\\?|\\^|,|\\.|:|\\\\)+",
+      "name": "keyword.operator.ez"
+    },
+		{
+      "comment": "Number Literals.",
+      "match": "\\b[0-9][_0-9]*(\\.[0-9][_0-9]*)?\\b",
+      "name": "constant.numeric.ez"
+    },
+		{
+      "comment": "Type Names.",
+      "match": "\\b([A-Z]\\w*)\\b([!?]*)",
+      "name": "entity.name.type.ez",
+			"captures": {
+				"1": { "name": "entity.name.type.ez" },
+				"2": { "name": "storage.modifier.ez" }
+			}
+    },
+		{
+      "comment": "Function Calls.",
+      "match": "\\b[a-z]\\w*\\b(?=\\s*\\()",
+			"name": "entity.name.function.ez"
+    },
+		{
+      "comment": "Text Literals.",
+      "patterns": [
+        {
+          "begin": "\"",
+					"end": "\"",
+          "name": "string.quoted.double.ez",
+					"patterns": [
+						{
+							"begin": "`",
+							"end": "`",
+							"name": "string.quoted.double.ez",
+							"patterns": [
+								{
+									"match": "[^`]+",
+									"name": "string.interpolated.ez"
+								}
+							]
+						}
+					]
+        }
+      ]
+    },
+		{
+      "comment": "Documention Comments.",
+      "patterns": [
+        {
+          "begin": "##",
+          "end": "\\n",
+					"name": "comment.block.documentation"
+        }
+      ]
+    },
+		{
+      "comment": "Comments.",
+      "patterns": [
+        {
+          "begin": "#",
+          "end": "\\n",
+					"name": "comment.line.number-sign"
+        }
+      ]
+    }
+  ],
+  "repository": {}
+}
