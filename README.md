@@ -6,7 +6,7 @@
     * Linux 'build.sh'
     * Mac 'build.sh' 
 * Extension will get intstalled to 
-'C:\Users\<USER>\.vscode\extensions\Ez.VSCode'
+'C:\Users\<USER>\\.vscode\extensions\Ez.VSCode'
 
 # Fix false-positive 'npm install' errors
 * Delete 'node_modules' and 'package-lock.json'
