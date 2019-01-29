@@ -3,7 +3,7 @@ set localPath=%~dp0
 echo Running from path: %localPath%
 
 rem Compile extension
-rem npm run compile
+npm run compile
 
 rem Get vscode extension path
 set extPath=%USERPROFILE%\.vscode\extensions
