@@ -2,9 +2,9 @@
 * Prep: 'npm install' to install node modules
 * Run 'npm run compile'
 * To build and install run:
-    * Windows 'build.bat'
-    * Linux 'build.sh'
-    * Mac 'build.sh' 
+    * Windows 'Install.bat'
+    * Linux 'Install.sh'
+    * Mac 'Install.sh' 
 * Extension will get intstalled to 
 'C:\Users\<USER>\\.vscode\extensions\rs.vscode.ez-\<version\>'
 
