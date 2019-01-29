@@ -2,15 +2,15 @@
 	"name": "ez",
 	"displayName": "Ez",
 	"description": "Ez language support for VS Code",
-	"publisher": "philip",
+	"publisher": "Reign-Studios",
 	"version": "0.0.1",
 	"author": {
-		"name": "Philip J. Witte"
+		"name": "Reign-Studios"
 	},
 	"icon": "images/icon.png",
-	"repository": "https://github.com/PhilipWitte/ez-vscode.git",
+	"repository": "https://github.com/reignstudios/Ez-VSCode",
 	"engines": {
-		"vscode": "^1.27.0"
+		"vscode": "^1.30.0"
 	},
 	"categories": [
 		"Programming Languages"
