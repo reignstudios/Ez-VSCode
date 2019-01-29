@@ -1,4 +1,4 @@
-# To build
+# Build
 * Prep: 'npm install' to install node modules
 * Run 'npm run compile'
 * Extension will get intstalled to 'C:\Users\<USER>\.vscode\extensions\Ez.VSCode'

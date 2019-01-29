@@ -1,0 +1,10 @@
+type MyType
+{
+    var i : Int obj
+    var i2 : Int ref
+
+    func foo() Int
+    {
+        return i
+    }
+}
