@@ -1,6 +1,6 @@
 # Build
 * Prep: 'npm install' to install node modules
-* Run 'npm run compile'
+* Build: 'npm run compile'
 * To build and install run:
     * Windows 'Install.bat'
     * Linux 'Install.sh'
