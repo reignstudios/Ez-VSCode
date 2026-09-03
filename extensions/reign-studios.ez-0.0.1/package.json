@@ -1,7 +1,7 @@
 {
 	"name": "ez",
 	"version": "0.0.1",
-	"publisher": "reign-studios",
+	"publisher": "Reign Studios",
 	"displayName": "Ez Language",
 	"description": "Ez language support.",
 	"engines": { "vscode": "^1.30.0" },
