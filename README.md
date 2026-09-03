@@ -1,21 +1,21 @@
-# Build
-* Prep: 'npm install' to install node modules
-* Build: 'npm run compile'
-* To build and install run:
-    * Windows 'Install.bat'
-    * Linux 'Install.sh'
-    * Mac 'Install.sh' 
-* Extension will get intstalled to 
-'C:\Users\<USER>\\.vscode\extensions\rs.vscode.ez-\<version\>'
+Ez Language for VSCode
+======================
+Ez language support for Visual Studio Code.
 
-# Fix false-positive 'npm install' errors
-* Delete 'node_modules' and 'package-lock.json'
-* Run 'npm install' again
+How to Install
+--------------
+Run the install script in `INSTALL` for your setup:
 
-## NodeJS notes
-* To update: 'npm install -g npm'
+Linux - `Linux/`:
+- `Install.sh` - repo app.
+- `Install_Flat.sh` - Flatpack app.
+- `Install_Snap.sh` - SnapCraft app.
 
-## VSCode notes
-* To create theme for sharing:
-    * Press Ctrl+Shift+P
-    * Run: 'Generate Color Theme From Current Settings'
+Linux - VS Codium:
+- `Install_Codium.sh` - repo app.
+- `Install_Codium_Flat.sh` - Flatpack app.
+- `Install_Codium_Snap.sh` - SnapCraft app.
+
+Windows - `Windows/`:
+- `Install.ps1` - Power Shell.
+- `Install.cmd` - Command Shell.

@@ -1,0 +1,2 @@
+mkdir -p "$HOME/.var/app/com.visualstudio.code/data/vscode/extensions"
+ln -s "$(pwd)/extensions/reign-studios.ez-0.0.1" "$HOME/.var/app/com.visualstudio.code/data/vscode/extensions/reign-studios.ez-0.0.1"
