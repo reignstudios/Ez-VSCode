@@ -127,10 +127,6 @@
 			"match": "\\b(all|else|for|if|is|match)\\b",
 			"name": "keyword.control.ez"
 		},{
-			"comment": "Command Keywords.",
-			"match": "\\b(assert|copy|error|fatal|free|swap|take)\\b(?=\\s+(\\b|\"|\\{))",
-			"name": "constant.regexp.ez"
-		},{
 			"comment": "Statement Keywords.",
 			"match": "\\b(break|continue|return|try|yield)\\b",
 			"name": "keyword.control.ez"
@@ -138,6 +134,14 @@
 			"comment": "Condition Keywords.",
 			"match": "\\b(and|or)\\b",
 			"name": "keyword.control.ez"
+		},{
+			"comment": "Error Keywords.",
+			"match": "\\b(assert|error|fatal)\\b(?=\\s+(\\b|\"|\\{))",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Owner Keywords.",
+			"match": "\\b(copy|free|swap|take)\\b(?=\\s+(\\b|\"|\\{))",
+			"name": "constant.regexp.ez"
 		},
 		{
 			"comment": "Parameter Definitions.",

@@ -1,3 +1,5 @@
+![Ez Logo](extensions/reign-studios.ez-0.0.1/images/icon_round.png)
+
 Ez Language for VSCode
 ======================
 Ez language support for Visual Studio Code.
