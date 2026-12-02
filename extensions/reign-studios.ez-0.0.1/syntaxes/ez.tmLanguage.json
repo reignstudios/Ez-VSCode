@@ -41,7 +41,7 @@
 		},
 		{
 			"comment": "Function Definitions.",
-			"match": "\\b(func|iter|proc)\\b\\s*(\\*)?(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*|\\()",
+			"match": "\\b(func|iter)\\b\\s*(\\*)?(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*|\\()",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "keyword.other.ez" },
@@ -51,7 +51,7 @@
 			}
 		},{
 			"comment": "Function Definitions - Operators.",
-			"match": "\\b(func|iter|proc)\\b\\s*(\\*)?(me|it)\\b\\s*(-|\\+|\\*|/)",
+			"match": "\\b(func|iter)\\b\\s*(\\*)?(me|it)\\b\\s*(-|\\+|\\*|/)",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "keyword.other.ez" },
@@ -60,12 +60,12 @@
 			}
 		},{
 			"comment": "Function Definitions - Extensions.",
-			"match": "\\b(func|iter|proc)\\s+(?=[A-Z])",
+			"match": "\\b(func|iter)\\s+(?=[A-Z])",
 			"name": "keyword.other.ez"
 		},
 		{
 			"comment": "Variable Definitions.",
-			"match": "\\b(def|in|out|var|let|pin|use)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*\\b)(\\*|\\?|\\!)?",
+			"match": "\\b(def|in|out|ref|var)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*\\b)(\\*|\\?|\\!)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "support.variable.ez" },
@@ -75,14 +75,27 @@
 			}
 		},{
 			"comment": "Variable Anonymous Definitions.",
-			"match": "\\b(def|in|out|var|let|as|of|pin|use|using|impl)\\s+(?=[A-Z])",
+			"match": "\\b(def|in|out|ref|var|as|of)\\s+(?=[A-Z])",
+			"captures": {
+				"1": { "name": "keyword.other.ez" }
+			}
+		},{
+			"comment": "Use Definitions.",
+			"match": "\\b(use)\\s+(?=[A-Z]|@)",
+			"captures": {
+				"1": { "name": "keyword.other.ez" }
+			}
+		},
+		{
+			"comment": "Implimentation Definitions.",
+			"match": "\\b(impl)\\s+(?=[A-Z]|as)",
 			"captures": {
 				"1": { "name": "keyword.other.ez" }
 			}
 		},
 		{
 			"comment": "Type Definitions.",
-			"match": "\\b(aspect|def|enum|entity|module|object|params|piece|region|struct|trait|tuple|union)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([A-Z]\\w*\\b)?",
+			"match": "\\b(aspect|def|enum|entity|memory|module|object|piece|region|struct|trait|tuple|union)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([A-Z]\\w*\\b)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "support.variable.ez" },
@@ -100,11 +113,6 @@
 			"name": "entity.name.function.ez"
 		},
 		{
-			"comment": "Constant Names.",
-			"match": "\\b([A-Z][[A-Z][0-9]_]*)(?!\\s*(\\.|\\(|<|>))\\b",
-			"name": "constant.numeric.ez"
-		},
-		{
 			"comment": "Type Modifiers.",
 			"match": "\\b(const|restrict|unsafe)\\b",
 			"name": "entity.name.type.ez"
@@ -114,7 +122,7 @@
 			"name": "entity.name.type.ez"
 		},{
 			"comment": "Type Marks.",
-			"match": "(?<=[A-Z]\\w*|\\]|<|>)(\\.|\\*|\\!|\\?|<|>)+",
+			"match": "(?<=[A-Z]\\w*|\\]|<|>)(\\.|\\*|\\!|\\?|<|>|\\|)+",
 			"name": "keyword.other.ez"
 		},
 		{
@@ -150,7 +158,7 @@
 		},
 		{
 			"comment": "Constant Literals.",
-			"match": "\\b(false|FALSE|NO|nil|NIL|NULL|NONE|true|TRUE|YES)\\b",
+			"match": "\\b(false|nil|null|true)\\b",
 			"name": "constant.numeric.ez"
 		},{
 			"comment": "Number Literals.",
