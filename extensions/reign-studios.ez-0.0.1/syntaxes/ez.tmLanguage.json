@@ -65,7 +65,7 @@
 		},
 		{
 			"comment": "Variable Definitions.",
-			"match": "\\b(def|in|out|ref|var)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*\\b)(\\*|\\?|\\!)?",
+			"match": "\\b(def|in|out|ref|var|use)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*\\b)(\\*|\\!|\\?)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "support.variable.ez" },
@@ -75,13 +75,13 @@
 			}
 		},{
 			"comment": "Variable Anonymous Definitions.",
-			"match": "\\b(def|in|out|ref|var|as|of)\\s+(?=[A-Z])",
+			"match": "\\b(def|in|out|ref|var|use|as|of)\\s+(?=[A-Z])",
 			"captures": {
 				"1": { "name": "keyword.other.ez" }
 			}
 		},{
 			"comment": "Use Definitions.",
-			"match": "\\b(use)\\s+(?=[A-Z]|@)",
+			"match": "\\b(using)\\s+(?=[A-Z]|@)",
 			"captures": {
 				"1": { "name": "keyword.other.ez" }
 			}
@@ -95,7 +95,7 @@
 		},
 		{
 			"comment": "Type Definitions.",
-			"match": "\\b(aspect|def|enum|entity|memory|module|object|piece|region|struct|trait|tuple|union)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([A-Z]\\w*\\b)?",
+			"match": "\\b(aspect|def|enum|entity|error|memory|module|object|piece|region|struct|trait|tuple|union)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([A-Z]\\w*\\b)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "support.variable.ez" },
@@ -106,6 +106,27 @@
 			"comment": "Temporary Definitions.",
 			"match": "(?:\\b\\s+)([a-z]\\w*)(?=\\s*=[^=])",
 			"name": "support.variable.ez"
+		},
+		{
+			"comment": "Action Keywords.",
+			"match": "\\b(all|else|for|if|is|match)\\b",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Statement Keywords.",
+			"match": "\\b(break|continue|fail|fatal|return|try|yield)\\b",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Condition Keywords.",
+			"match": "\\b(and|or)\\b",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Error Keywords.",
+			"match": "\\b(assert|fault)\\b",
+			"name": "keyword.control.ez"
+		},{
+			"comment": "Owner Keywords.",
+			"match": "\\b(copy|free|swap|take)\\b(?=\\s+(\\b|\"|\\{))",
+			"name": "constant.regexp.ez"
 		},
 		{
 			"comment": "Function Calls.",
@@ -122,34 +143,13 @@
 			"name": "entity.name.type.ez"
 		},{
 			"comment": "Type Marks.",
-			"match": "(?<=[A-Z]\\w*|\\]|<|>)(\\.|\\*|\\!|\\?|<|>|\\|)+",
+			"match": "(?<=([A-Z]\\w*)|\\]|<|>)(\\,|\\.|\\*|\\!|\\?|<|>|\\|)+",
 			"name": "keyword.other.ez"
 		},
 		{
 			"comment": "Built-in Names.",
 			"match": "\\b(me|it)\\b",
 			"name": "constant.numeric.ez"
-		},
-		{
-			"comment": "Action Keywords.",
-			"match": "\\b(all|else|for|if|is|match)\\b",
-			"name": "keyword.control.ez"
-		},{
-			"comment": "Statement Keywords.",
-			"match": "\\b(break|continue|return|try|yield)\\b",
-			"name": "keyword.control.ez"
-		},{
-			"comment": "Condition Keywords.",
-			"match": "\\b(and|or)\\b",
-			"name": "keyword.control.ez"
-		},{
-			"comment": "Error Keywords.",
-			"match": "\\b(assert|error|fatal)\\b(?=\\s+(\\b|\"|\\{))",
-			"name": "keyword.control.ez"
-		},{
-			"comment": "Owner Keywords.",
-			"match": "\\b(copy|free|swap|take)\\b(?=\\s+(\\b|\"|\\{))",
-			"name": "constant.regexp.ez"
 		},
 		{
 			"comment": "Parameter Definitions.",
@@ -199,11 +199,11 @@
 		},
 		{
 			"comment": "Operators - Conditions.",
-			"match": "==|!=|!|<=|>=|<|>",
+			"match": "==|\\!=|\\!|\\?|<=|>=|<|>|\\&|\\|",
 			"name": "keyword.control.ez"
 		},{
 			"comment": "Operators - Assignment.",
-			"match": "=|\\+=|-=|\\*=|/=",
+			"match": "->|=>|=|\\+=|-=|\\*=|/=",
 			"name": "keyword.other.ez"
 		},{
 			"comment": "Operators - Actions.",
