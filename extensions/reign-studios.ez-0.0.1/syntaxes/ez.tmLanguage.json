@@ -1,6 +1,6 @@
 {
 	"name": "ez",
-	"fileTypes": ["ez"],
+	"fileTypes": ["z"],
 	"scopeName": "source.ez",
 	"repository": {
 		"CommentVars": {
@@ -28,20 +28,21 @@
 			"name": "constant.regexp.ez"
 		},
 		{
+			"comment": "Copy Definitions.",
+			"match": "\\b(copy)\\b\\s*(?=\\()",
+			"name": "keyword.other.ez"
+		},
+		{
 			"comment": "Initilizer Definitions.",
 			"match": "\\b(fini|init)\\b\\s*([a-z]\\w*\\b)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
-				"2": { "name": "support.variable.ez" }
+				"2": { "name": "entity.name.function.define.ez" }
 			}
-		},{
-			"comment": "Initilizer Definitions - Extensions.",
-			"match": "\\b(fini|init)\\s+(?=[A-Z])",
-			"name": "keyword.other.ez"
 		},
 		{
 			"comment": "Function Definitions.",
-			"match": "\\b(func|iter)\\b\\s*(\\*)?(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*|\\()",
+			"match": "\\b(func|iter)\\b\\s*(\\*)?(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*|\\(|-|\\+|\\*|/|(\\[\\]))",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "keyword.other.ez" },
@@ -49,23 +50,10 @@
 				"4": { "name": "constant.numeric.ez" },
 				"5": { "name": "entity.name.function.define.ez" }
 			}
-		},{
-			"comment": "Function Definitions - Operators.",
-			"match": "\\b(func|iter)\\b\\s*(\\*)?(me|it)\\b\\s*(-|\\+|\\*|/)",
-			"captures": {
-				"1": { "name": "keyword.other.ez" },
-				"2": { "name": "keyword.other.ez" },
-				"3": { "name": "support.variable.ez" },
-				"4": { "name": "entity.name.function.define.ez" }
-			}
-		},{
-			"comment": "Function Definitions - Extensions.",
-			"match": "\\b(func|iter)\\s+(?=[A-Z])",
-			"name": "keyword.other.ez"
 		},
 		{
 			"comment": "Variable Definitions.",
-			"match": "\\b(def|in|out|ref|var|use)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*\\b)(\\*|\\!|\\?)?",
+			"match": "\\b(def|in|out|ref|var|up|use)\\s+(me\\b\\s*|it\\b\\s*)?(\\.\\s*)?([a-z]\\w*\\b)(\\*|\\!|\\?)?",
 			"captures": {
 				"1": { "name": "keyword.other.ez" },
 				"2": { "name": "support.variable.ez" },
@@ -180,9 +168,18 @@
 				}
 			]
 		},{
-			"comment": "Text Literals.",
+			"comment": "Text Breaks.",
 			"match": "'\\\\?\\w'",
 			"name": "string.quoted.single.ez"
+		},
+		{
+			"comment": "Char Literals.",
+			"match": "'.'",
+			"name": "string.quoted.single.ez"
+		},{
+			"comment": "Char Errors.",
+			"match": "''|'..+'",
+			"name": "invalid.illegal.ez"
 		},
 		{
 			"comment": "Braces.",

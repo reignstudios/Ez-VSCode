@@ -14,7 +14,7 @@
 			{
 				"id": "ez",
 				"aliases": ["Ez", "EZ", "ez"],
-				"extensions": [".ez"],
+				"extensions": [".z"],
 				"configuration": "./ez.config.json"
 			}
 		],
