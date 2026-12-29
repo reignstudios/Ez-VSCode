@@ -1,10 +1,11 @@
 {
 	"name": "ez",
 	"version": "0.0.1",
-	"publisher": "Reign Studios",
+	"publisher": "reign-studios",
 	"displayName": "Ez Language",
 	"description": "Ez language support.",
-	"engines": { "vscode": "^1.30.0" },
+	"engines": { "vscode": "^1.74.0" },
+	"main": "./extension.js",
 	"author": { "name": "Philip J. Witte" },
 	"icon": "./images/icon_round.png",
 	"repository": "https://github.com/reignstudios/Ez",
@@ -24,6 +25,22 @@
 				"scopeName": "source.ez",
 				"path": "./syntaxes/ez.tmLanguage.json"
 			}
-		]
+		],
+		"configuration": {
+			"title": "Ez",
+			"properties": {
+				"ez.isp.path": {
+					"type": "string",
+					"default": "",
+					"description": "The full path of the Ez ISP (ez-isp). Empty: `ez-isp` on the PATH."
+				},
+				"ez.isp.arguments": {
+					"type": "array",
+					"items": { "type": "string" },
+					"default": [],
+					"description": "Options the Ez ISP is started with: -noSearchFallback (a name that does not resolve is not looked up by its word), -noBuildSteps (ExecBeforeBuild is not run before a lookup), -ez <path> (the driver to run)."
+				}
+			}
+		}
 	}
 }
