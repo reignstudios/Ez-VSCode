@@ -38,7 +38,7 @@
 					"type": "array",
 					"items": { "type": "string" },
 					"default": [],
-					"description": "Options the Ez ISP is started with: -noSearchFallback (a name that does not resolve is not looked up by its word), -noBuildSteps (ExecBeforeBuild is not run before a lookup), -ez <path> (the driver to run)."
+					"description": "Options the Ez ISP is started with: -noSearchFallback (a name that does not resolve is not looked up by its word), -noBuildSteps (ExecBeforeBuild is not run before a lookup), -noErrors (a saved file is not checked), -ez <path> (the driver to run)."
 				}
 			}
 		}

@@ -1,4 +1,5 @@
-// The Ez extension's code: it starts the Ez ISP (`ez-isp`) and asks it where a name is defined.
+// The Ez extension's code: it starts the Ez ISP (`ez-isp`), asks it where a name is defined, and shows the
+// error it finds when a file is saved.
 //
 // The server speaks the Language Server Protocol over its standard input and output: a `Content-Length`
 // header, an empty line, then that many bytes of JSON. This file holds all of the client there is, and needs
@@ -14,12 +15,21 @@ let server = null;  // The running server, or null.
 let nextId = 1;
 let waiting = new Map(); // The requests without an answer yet: id -> function that takes the answer.
 let received = Buffer.alloc(0);
+let errors;         // What the server found wrong, shown as underlines.
 
 function activate(context) {
 	channel = vscode.window.createOutputChannel('Ez');
 	context.subscriptions.push(channel);
 
+	errors = vscode.languages.createDiagnosticCollection('ez');
+	context.subscriptions.push(errors);
+
 	startServer();
+
+	// The server checks a program when one of its files is saved, and never while it is typed.
+	context.subscriptions.push(vscode.workspace.onDidSaveTextDocument(document => {
+		if (document.languageId === 'ez' && document.uri.scheme === 'file') notify('textDocument/didSave', { textDocument: { uri: document.uri.toString() } });
+	}));
 
 	context.subscriptions.push(vscode.languages.registerDefinitionProvider({ language: 'ez', scheme: 'file' }, { provideDefinition }));
 
@@ -83,6 +93,7 @@ function stopServer() {
 // Forgets the server, and answers every waiting request with nothing.
 function dropServer() {
 	server = null;
+	errors.clear();
 	for (const answer of waiting.values()) answer(null);
 	waiting.clear();
 }
@@ -129,6 +140,7 @@ function readMessages() {
 
 		let message;
 		try { message = JSON.parse(text); } catch (error) { continue; }
+		if (message.method === 'textDocument/publishDiagnostics') showErrors(message.params);
 		if (message.id === undefined || message.method !== undefined) continue; // Not an answer.
 		const answer = waiting.get(message.id);
 		if (answer === undefined) continue;
@@ -136,6 +148,19 @@ function readMessages() {
 		if (message.error) channel.appendLine(`The Ez ISP: ${message.error.message}`);
 		answer(message.error ? null : message.result);
 	}
+}
+
+// The errors of one file, as the server found them. An empty list takes the underlines away.
+function showErrors(params) {
+	const shown = [];
+	for (const found of params.diagnostics) {
+		const start = new vscode.Position(found.range.start.line, found.range.start.character);
+		const end = new vscode.Position(found.range.end.line, found.range.end.character);
+		const error = new vscode.Diagnostic(new vscode.Range(start, end), found.message, vscode.DiagnosticSeverity.Error);
+		error.source = 'ez';
+		shown.push(error);
+	}
+	errors.set(vscode.Uri.parse(params.uri), shown);
 }
 
 // Jump to definition. The server reads the file as it is saved.
